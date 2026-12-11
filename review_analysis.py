@@ -1,22 +1,40 @@
+
+import re
 from review_words import pos, neg
+
+
 def analyze_review(rv):
-    wd = rv.lower().split()
+
+    # Convert review to lowercase words.
+    # This also removes punctuation around words.
+    wd = re.findall(r"[a-zA-Z]+", rv.lower())
+
     pw = []
     nw = []
-
-    for w in wd:
-        w = w.strip(".,!?;:")
-
-        if w in pos and w not in pw:
-            pw.append(w)
-
-        if w in neg and w not in nw:
-            nw.append(w)
-
     ar = []
 
+    # Count every positive and negative word.
+    ps = 0
+    ns = 0
+
     for w in wd:
-        w = w.strip(".,!?;:")
+
+        if w in pos:
+            ps += 1
+
+            # Keep the displayed word only once.
+            if w not in pw:
+                pw.append(w)
+
+        if w in neg:
+            ns += 1
+
+            # Keep the displayed word only once.
+            if w not in nw:
+                nw.append(w)
+
+    # Identify review areas.
+    for w in wd:
 
         if w in ["service", "support", "response", "complaint"]:
             if "service" not in ar:
@@ -42,15 +60,16 @@ def analyze_review(rv):
             if "staff" not in ar:
                 ar.append("staff")
 
-    ps = len(pw)
-    ns = len(nw)
-
+    # Decide the final result using total word counts.
     if ps > ns:
         rs = "Positive"
+
     elif ns > ps:
         rs = "Negative"
+
     elif ps > 0 and ns > 0:
         rs = "Mixed"
+
     else:
         rs = "Neutral"
 
