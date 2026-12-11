@@ -1,85 +1,131 @@
+
 # Company Review and Complaint Analysis System
- Introduction
-   This is a beginner-level Python project for analyzing company reviews and complaints.
-   The system takes a company name and a review from the user. It checks the review for positive and negative words,identifies the areas mentioned in the review, and gives suggestions for improvement.
 
-*Features
-- Enter a company name and review
-- Find positive points in the review
-- Find negative points or problems
-- Identify areas such as product, delivery, service, price, app and staff
-- Give suggestions for improving the identified problems
-- Classify the review as Positive, Negative, Mixed or Neutral
-- Save reviews in a text file
-- View previously saved reviews
-  * Python Concepts Used
-- Variables
-- Strings
-- Lists
-- Dictionaries
-- Input and output
-- If-elif-else statements
-- For loops
-- While loops
-- Functions
+## About the Project
+
+This is a beginner-level Python project that analyses company reviews and customer complaints.
+
+The program accepts a company name and a customer review. It identifies positive and negative words, detects the areas mentioned in the review, classifies the overall feedback and provides suggestions for improvement.
+
+## Features
+
+- Enter a company name and customer review.
+- Identify positive points.
+- Identify negative points and complaints.
+- Detect areas such as product, delivery, service, price, app and staff.
+- Classify reviews as Positive, Negative, Mixed or Neutral.
+- Count repeated positive and negative words when calculating the result.
+- Display improvement suggestions.
+- Save reviews in a text file.
+- View previously saved reviews.
+
+## Technologies Used
+
+- Python 3
+- Regular expressions
+- Lists and dictionaries
+- Conditional statements
+- Loops and functions
 - File handling
-* Requirements
-Python 3 or above is required.
-No external Python libraries are required.
+- Unit testing
 
-* How to Run the Project
-#Step 1: Download the project
-Clone the repository using:
-git clone https://github.com/sweksha26bcy10053-ctrl/company-review-analyzer.git
-# Step 2: Open the project folder
-cd company-review-analyzer
-# Step 3: Run the Python program
+## Project Files
+
+| File | Purpose |
+|---|---|
+| main.py | Runs the main program and menu |
+| review_analysis.py | Analyses reviews and classifies sentiment |
+| review_words.py | Stores positive, negative and suggestion words |
+| review_data.py | Saves and retrieves reviews |
+| review_display.py | Displays analysis results |
+| test_project.py | Tests the review analysis functions |
+| README.md | Project documentation |
+
+## Requirements
+
+- Python 3 installed on your computer.
+- No external Python packages are required.
+
+## How to Run
+
+1. Download or clone this repository.
+2. Open the project folder in your terminal.
+3. Run the following command:
+
+```bash
 python main.py
-If python does not work, try:
+```
+
+If that does not work, try:
+
+```bash
 python3 main.py
-# How to Use 
-After running the program, the following menu will appear:
+```
+
+## How to Use
+
+After starting the program, select an option:
+
 1. Analyze Review
 2. View Saved Reviews
 3. Exit
-Choose option 1 to enter a company name and review.
-The system will display:
-- Overall result
-- Good points
-- Problems
-- Areas identified
-- Suggestions
-The review is then saved in reviews.txt.
-Choose option 2 to view previously saved reviews.
-Choose option 3 to exit the program.
-* Example
-Company name: ABC Electronics
-]Review:
-The product is excellent but delivery was late and customer service was slow.
-The system can identify:
-Overall Result: Mixed
-GOOD POINTS
-+ excellent
-PROBLEMS
-- late
-- slow
-AREAS IDENTIFIED
-* product
-* delivery
-* service
-The system also provides suggestions for the identified areas.
-*Project Files
-company-review-analyzer/
-- main.py
-- README.md
-- reviews.txt
-main.py contains the main Python program.
-README.md contains the project information and instructions.
-reviews.txt is created automatically when reviews are saved.
-* Future Improvements
-The project can be improved in the future by adding more review categories, more keywords, a rating system and a graphical user interface.
 
-## Author- Sweksha singh
+Enter the company name and review when prompted.
+
+The program displays:
+- Overall sentiment
+- Positive points
+- Negative points
+- Identified areas
+- Improvement suggestions
+
+Reviews are saved in `reviews.txt`.
+
+## How to Run Tests
+
+Run the following command from the project folder:
+
+```bash
+python -m unittest test_project.py
+```
+
+The tests check positive, negative, mixed, neutral, empty and punctuation-containing reviews, as well as repeated words.
+
+## Example
+
+**Company:** ABC Electronics
+
+**Review:** The product is excellent but delivery was late and customer service was slow.
+
+**Expected result:** Mixed
+
+**Positive point:** excellent
+
+**Negative points:** late, slow
+
+**Identified areas:** product, delivery, service
+
+## Limitations
+
+This project uses keyword-based sentiment analysis. It is a simple rule-based approach, not an advanced natural language processing model.
+
+- It may not understand sarcasm.
+- It may misunderstand sentences containing negation, such as "not good".
+- It depends on the words included in its predefined keyword lists.
+- It may not understand the context or meaning of a complete sentence.
+- Spelling mistakes and unfamiliar expressions may not be recognised.
+- It does not measure the actual satisfaction of every customer.
+
+The results should therefore be treated as basic text analysis rather than a definitive judgement of customer opinion.
+
+## Future Improvements
+
+- Add more positive and negative keywords.
+- Improve the handling of negation.
+- Add a graphical user interface.
+- Store reviews in a database.
+- Explore more advanced sentiment analysis methods.
+
+## Author
 
 Sweksha Singh
-
